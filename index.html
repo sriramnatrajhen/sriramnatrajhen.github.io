@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ram Natrajhen — AI for human decision-making</title>
+<meta name="description" content="Founder and product builder. Building AI that helps humans think, decide and act better — voice intelligence, AI safety, behavioural intelligence, and education. From idea to deployment.">
+<meta property="og:title" content="Ram Natrajhen — AI for human decision-making">
+<meta property="og:description" content="One question: how do we build AI that improves human life instead of threatening it?">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top">Ram <span>Natrajhen</span></a>
+  <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">&#9776;</button>
+  <div class="nav-links" id="navlinks">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#thinkhumanly">ThinkHumanly</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#built">Everything</a>
+    <button class="nav-ai" onclick="openAI()"><span class="dot"></span>Ask about my work</button>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top"><div class="wrap"><div class="inner">
+  <div class="avail"><span class="d"></span> Available worldwide</div>
+  <h1>Building AI that helps<br>humans <em>think, decide<br>and act</em> better.</h1>
+  <p class="lead">One question runs through everything I build: how do we make AI that <span class="accent">improves human life instead of threatening it?</span> From real-time voice intelligence to AI safety and education.</p>
+  <div class="tri"><b>Founder.</b> Product Builder.</div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#work">View work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-ghost" href="#philosophy">Read my thinking</a>
+  </div>
+</div></div></header>
+
+<div class="marq"><div class="marq-in">
+  <b>AI Systems</b><span>&middot;</span><b>Behavioural Intelligence</b><span>&middot;</span><b>Product Strategy</b><span>&middot;</span><b>Real-time AI</b><span>&middot;</span><b>LLMs</b><span>&middot;</span><b>AI Safety</b><span>&middot;</span><b>Education</b><span>&middot;</span><b>0&rarr;1 Products</b><span>&middot;</span>
+  <b>AI Systems</b><span>&middot;</span><b>Behavioural Intelligence</b><span>&middot;</span><b>Product Strategy</b><span>&middot;</span><b>Real-time AI</b><span>&middot;</span><b>LLMs</b><span>&middot;</span><b>AI Safety</b><span>&middot;</span><b>Education</b><span>&middot;</span><b>0&rarr;1 Products</b><span>&middot;</span>
+</div></div>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">About</span></div>
+  <div class="about reveal">
+    <p>Hi, I'm Ram. I'm fascinated by one question: <span class="accent">how do we build AI that improves human life instead of threatening it?</span></p>
+    <p class="mut" style="font-size:1.1rem;margin-top:1.3rem">Over the last decade I've explored that question through startups, behavioural science, education and real-time AI systems. Sometimes the answer was a voice deepfake detector. Sometimes it became children's books. Sometimes it became an open-source MCP server. Different products, exploring the same question.</p>
+    <div class="sign">Ram Natrajhen &middot; 3x founder &middot; LSE / UCL / Essex</div>
+  </div>
+</div></section>
+
+<!-- PHILOSOPHY (moved up: this is what founders hire) -->
+<section id="philosophy" class="alt"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">How I build</span>
+    <h2>The principles I ship by.</h2>
+    <p>Learned the hard way, shipping products from zero on small budgets to real users.</p>
+  </div>
+  <div class="phil reveal">
+    <div class="p"><div class="num">01</div><h3>Prototype before debating.</h3><p>A working demo settles arguments that meetings never will. I try to make something clickable in days, then react to the real thing.</p></div>
+    <div class="p"><div class="num">02</div><h3>Let customers decide.</h3><p>200+ interviews taught me the roadmap usually lives in the user's problem. My job is to listen closely enough to find it.</p></div>
+    <div class="p"><div class="num">03</div><h3>AI is leverage.</h3><p>Used well, it compresses months of work into days. It still leans on human judgement about what to build and why.</p></div>
+    <div class="p"><div class="num">04</div><h3>Kill ideas early.</h3><p>The fastest path to a good product is being honest about the weak ideas and backing the ones that work.</p></div>
+    <div class="p"><div class="num">05</div><h3>Build for behaviour.</h3><p>The signal is in how people actually act. Every product I build reads behaviour and adapts to it.</p></div>
+    <div class="p"><div class="num">06</div><h3>Seatbelts, not autopilot.</h3><p>Trust comes from restraint. The best AI knows when to hold back, and makes that legible to the person using it.</p></div>
+    <div class="p wide"><div class="num">07</div><h3>Sociotechnical by default.</h3><p>An AI's impact comes as much from where it sits in a workflow and how the people around it use it as from what it can technically do. I try to design for the whole system, the people as much as the model.</p></div>
+  </div>
+</div></section>
+
+<!-- FEATURED WORK -->
+<section id="work"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Selected projects</span>
+    <h2>Products, and the problems behind them.</h2>
+    <p>Each one starts with why I cared, and how it actually got built.</p>
+  </div>
+
+  <!-- CASE 1: VOICE -->
+  <div class="case reveal" id="case-voice">
+    <div class="case-top">
+      <div class="case-copy">
+        <span class="tag">Humsana Voice &middot; real-time audio AI</span>
+        <h3>Real-time voice deepfake &amp; PII detection</h3>
+        <p class="oneline">Catch synthetic voices and sensitive data live in a call, in milliseconds.</p>
+        <div class="care"><div class="lbl">Why I cared</div><p>When generative voice models got good enough to fool people, I noticed most detection systems were built to analyse fraud after the fact. I became curious whether you could catch it while the conversation was still happening.</p></div>
+        <div class="cs"><div class="lbl">The approach</div><p>Black-box models are hard for regulated buyers to trust, since there's no explanation for a verdict. So I went neurosymbolic: auditable signal-processing physics alongside an ML layer, so every decision can be traced.</p></div>
+        <div class="cs"><div class="lbl">Architecture</div><div class="arch"><b>G.711 / PCM audio</b><i>&rarr;</i><b>DSP feature engine</b><i>&rarr;</i><b>neurosymbolic adjudicator</b><i>&rarr;</i><b>WebSocket verdict</b></div></div>
+        <div class="cs"><div class="lbl">Results</div>
+          <div class="result-row">
+            <div class="r"><div class="v">~15ms</div><div class="k">deepfake verdict</div></div>
+            <div class="r"><div class="v">~10ms</div><div class="k">PII detection</div></div>
+            <div class="r"><div class="v tbd">pilots: TBD</div><div class="k">your number here</div></div>
+          </div>
+        </div>
+        <div class="cs"><div class="lbl">Lessons</div><p>For regulated buyers, explainability beats raw accuracy. Open-sourcing the physics engine made the trust argument for us.</p></div>
+        <div class="case-links">
+          <a href="https://humsana.com/swan.html" target="_blank">Live &nearr;</a>
+          <a href="https://github.com/sriramnatrajhen/humsana-swan" target="_blank">GitHub &nearr;</a>
+          <a href="https://humsana.com/voice.html" target="_blank">Signal &nearr;</a>
+        </div>
+      </div>
+      <div class="case-demo">
+        <div class="demo-card" id="demo-voice">
+          <div class="dc-top"><span>Humsana Swan</span><span id="voice-lat">14ms</span></div>
+          <div class="bars" id="voice-bars"></div>
+          <div class="meter"><i id="voice-meter"></i></div>
+          <div class="verdict" id="voice-verdict" style="margin-top:.9rem;color:#4ade80">&check; HUMAN</div>
+          <div style="color:#7a808c;font-size:.68rem;margin-top:.3rem" id="voice-driver">physiological spectral variability</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2: DEVELOPERS -->
+  <div class="case reveal" id="case-dev">
+    <div class="case-top">
+      <div class="case-copy">
+        <span class="tag">Humsana for Developers &middot; open source</span>
+        <h3>A cognitive safety interlock for AI agents</h3>
+        <p class="oneline">Stop AI coding agents from running destructive commands when the human is fatigued.</p>
+        <div class="care"><div class="lbl">Why I cared</div><p>I kept noticing that the worst mistakes I made, and watched other engineers make, came from exhaustion more than a lack of skill. AI agents will happily execute those 2am commands. I wanted a seatbelt for that exact moment.</p></div>
+        <div class="cs"><div class="lbl">The approach</div><p>Static allow/deny lists can't see human state. So I built a behavioural interlock: a local daemon infers fatigue from typing rhythm (never content) and gates dangerous actions in real time.</p></div>
+        <div class="cs"><div class="lbl">Architecture</div><div class="arch"><b>local daemon</b><i>&rarr;</i><b>fatigue signals</b><i>&rarr;</i><b>MCP server</b><i>&rarr;</i><b>Claude / Cursor</b></div></div>
+        <div class="cs"><div class="lbl">Results</div><div class="result-row"><div class="r"><div class="v">MIT</div><div class="k">open source</div></div><div class="r"><div class="v">npm + pip</div><div class="k">published</div></div><div class="r"><div class="v">100% local</div><div class="k">no cloud, no keystrokes</div></div></div></div>
+        <div class="cs"><div class="lbl">Lessons</div><p>The best safety UX is invisible until it matters. Detection is passive; blocking is intentional; overrides are logged. Seatbelts, not autopilot.</p></div>
+        <div class="case-links">
+          <a href="https://humsana.com/developers.html" target="_blank">Live &nearr;</a>
+          <a href="https://github.com/sriramnatrajhen/humsana-mcp" target="_blank">MCP server &nearr;</a>
+          <a href="https://github.com/sriramnatrajhen/humsana-daemon" target="_blank">Daemon &nearr;</a>
+        </div>
+      </div>
+      <div class="case-demo">
+        <div class="term" id="demo-term">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="body" id="term-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3: PARTNERS -->
+  <div class="case reveal" id="case-sdk">
+    <div class="case-top">
+      <div class="case-copy">
+        <span class="tag">Humsana for Partners &middot; behavioural SDK</span>
+        <h3>Behavioural intelligence, without content or PII</h3>
+        <p class="oneline">Infer user intent, hesitation, and readiness from interaction patterns, in real time.</p>
+        <div class="care"><div class="lbl">Why I cared</div><p>Every product I've built comes back to reading behaviour. I wanted to see whether you could infer what a user needs from how they move, while leaving what they say and who they are untouched.</p></div>
+        <div class="cs"><div class="lbl">The approach</div><p>Most analytics are retrospective and content-based. So I built an SDK that reads timing and rhythm and returns confidence-weighted state scores over an API, touching no content or identity.</p></div>
+        <div class="cs"><div class="lbl">Architecture</div><div class="arch"><b>SDK capture</b><i>&rarr;</i><b>behavioural engine</b><i>&rarr;</i><b>state + confidence API</b></div></div>
+        <div class="cs"><div class="lbl">Results</div><div class="result-row"><div class="r"><div class="v">&lt;20ms</div><div class="k">SDK Lite</div></div><div class="r"><div class="v">GDPR / CCPA</div><div class="k">by design</div></div><div class="r"><div class="v">0 PII</div><div class="k">no content stored</div></div></div></div>
+        <div class="cs"><div class="lbl">Lessons</div><p>Privacy became part of the product itself. Inferring state without surveillance is what makes partners comfortable building on it.</p></div>
+        <div class="case-links"><a href="https://humsana.com/partners.html" target="_blank">Partner overview &nearr;</a></div>
+      </div>
+      <div class="case-demo">
+        <div class="json-demo" id="demo-json">
+<span style="color:#7a808c">// live inference</span>
+{
+  <span class="k">"state"</span>: <span class="s" id="j-state">"focused"</span>,
+  <span class="k">"confidence"</span>: <span class="n" id="j-conf">0.84</span>,
+  <span class="k">"stress"</span>: <span class="n" id="j-stress">0.32</span>,
+  <span class="k">"readiness"</span>: <span class="n" id="j-ready">0.78</span>,
+  <span class="k">"latency_ms"</span>: <span class="n" id="j-lat">18.6</span>
+}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 4: JOURNEYMILE -->
+  <div class="case reveal" id="case-jm">
+    <div class="case-top">
+      <div class="case-copy">
+        <span class="tag">JourneyMile &middot; 2016&ndash;2024 &middot; founder</span>
+        <h3>Behaviour-based travel planning</h3>
+        <p class="oneline">An MVP shaped from idea to launch entirely by customer discovery.</p>
+        <div class="care"><div class="lbl">Why I cared</div><p>I watched people spend hours planning trips and end up more anxious than when they started. I became fascinated by decision paralysis, and whether software could ease it rather than add to it.</p></div>
+        <div class="cs"><div class="lbl">What I did</div><p>Ran <em>200+ user interviews</em> and let them reframe the whole product, from an itinerary builder into an adaptive guidance engine. Defined an ML-driven preference system and managed distributed engineering and design across many iterations.</p></div>
+        <div class="cs"><div class="lbl">Results</div><div class="result-row"><div class="r"><div class="v">200+</div><div class="k">user interviews</div></div><div class="r"><div class="v">&minus;50%</div><div class="k">planning time</div></div><div class="r"><div class="v">+35%</div><div class="k">engagement</div></div></div></div>
+        <div class="cs"><div class="lbl">Lessons</div><p>The most important product decision I made came from listening closely to users. This is where I learned that discovery is the job.</p></div>
+      </div>
+      <div class="case-demo">
+        <div class="jm-demo" id="demo-jm">
+          <div class="q"><div class="tag">Interview <span id="jm-n">#037</span></div><div class="quote" id="jm-quote">"I gave up planning and just booked whatever."</div></div>
+          <div class="count"><b id="jm-count">200</b>+ conversations that shaped the product</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- THINKHUMANLY -->
+<section id="thinkhumanly" class="alt"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Current &middot; flagship</span>
+    <h2>ThinkHumanly: teaching kids to think in an AI world.</h2>
+    <p>My co-founding project, and my clearest answer to the question above. If AI can generate anything, the scarce skill becomes judgement, knowing how to think. Books, a companion app, and research, all built to grow that skill mostly off the screen.</p>
+  </div>
+  <div class="th-grid reveal">
+    <div class="th-covers">
+      <img src="assets/th-littleleaves.jpg" alt="Little Leaves book cover">
+      <img src="assets/th-otherthoughts.jpg" alt="Other Thoughts book cover">
+    </div>
+    <div>
+      <div class="care"><div class="lbl">Why I started it</div><p>Most "AI for kids" products add more screen time. I wanted to try something quieter: offline, tactile, deliberate reasoning. Two published activity books designed to build a child's judgement.</p></div>
+      <div class="th-journey">
+        <div class="item"><span class="yr">Idea</span><div><h4>A thesis, not a gap</h4><p>Screen-free critical thinking for the AI generation.</p></div></div>
+        <div class="item"><span class="yr">Build</span><div><h4>Two books, shipped</h4><p>Little Leaves and Other Thoughts, written, illustrated and published on Amazon KDP.</p></div></div>
+        <div class="item"><span class="yr">Now</span><div><h4>Books + Companion</h4><p>Piloting with educators; building the Companion and the next titles.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="th-two reveal">
+    <div class="b"><div class="k">Where AI actually helped</div><h4>AI as leverage</h4><p>AI compressed the work behind the scenes, content iteration, illustration workflows, print layout, so a tiny team could ship a physical, retail-ready book. The thinking it teaches stays human.</p></div>
+    <div class="b"><div class="k">ThinkHumanly Companion</div><h4>The books teach children how to think. The companion helps adults teach them.</h4><p>Not another AI tutor. It extends the activities in the books, encourages reflection, adapts to each child's progress, and helps build judgement without becoming the centre of attention itself. The goal isn't more screen time, it's better conversations.</p></div>
+  </div>
+  <div class="case-links reveal" style="margin-top:1.6rem"><a href="https://thinkhumanly.co" target="_blank">thinkhumanly.co &nearr;</a></div>
+</div></section>
+
+<!-- EXPERIMENTS -->
+<section><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Experiments</span>
+    <h2>Things I'm testing.</h2>
+    <p>Weekend builds and open questions. Some become products, some stay experiments. All of them are how I learn a new space.</p>
+  </div>
+  <div class="grid">
+    <div class="tcard reveal"><span class="badge">Interview build</span><h3>PatentScope</h3><p>An AI classification app built for an ML Product Manager interview. Patent discovery framed as a real ML product, end to end (React + Vite).</p><div class="links"><a>Case study soon</a></div></div>
+    <div class="tcard reveal d1"><span class="badge">In progress</span><h3>Raga identifier</h3><p>Classify an Indian raga from a clip, without an expensive CNN. Tonic-normalised pitch-class distributions with a light classifier over the Saraga dataset.</p><div class="links"><a>Prototype</a></div></div>
+    <div class="tcard reveal d2"><span class="badge oss">Open source</span><h3>MCP server</h3><p>A published Model Context Protocol server giving Claude and Cursor structured awareness of user state. Live on npm.</p><div class="links"><a href="https://github.com/sriramnatrajhen/humsana-mcp" target="_blank">GitHub &nearr;</a></div></div>
+  </div>
+</div></section>
+
+<!-- WRITING -->
+<section id="writing" class="alt"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Writing</span>
+    <h2>How I think, in long form.</h2>
+    <p>Short essays on building AI products people trust, published on <a class="accent" href="https://medium.com/@ram.natrajhen" target="_blank">Medium</a>.</p>
+  </div>
+  <div class="wlist reveal">
+    <a class="w" href="https://medium.com/@ram.natrajhen" target="_blank"><div><h3>Optimise AI products for evaluation, not demos.</h3><p>Why a great demo hides the work that actually makes an AI product trustworthy.</p></div><span class="arrow">read &rarr;</span></a>
+    <a class="w" href="https://medium.com/@ram.natrajhen" target="_blank"><div><h3>Detecting fraud while the conversation is still happening.</h3><p>Why I chose a neurosymbolic architecture for voice deepfake detection, and what explainability bought us.</p></div><span class="arrow">read &rarr;</span></a>
+    <a class="w" href="https://medium.com/@ram.natrajhen" target="_blank"><div><h3>What I learned building ThinkHumanly.</h3><p>Shipping a physical product as a software founder, and why screen-free matters in an AI age.</p></div><span class="arrow">read &rarr;</span></a>
+    <a class="w" href="https://medium.com/@ram.natrajhen" target="_blank"><div><h3>Behaviour is the signal everyone ignores.</h3><p>Reading intent from timing and rhythm, without touching content or identity.</p></div><span class="arrow">read &rarr;</span></a>
+    <a class="w" href="https://medium.com/@ram.natrajhen" target="_blank"><div><h3>Discovery is the job.</h3><p>Taking JourneyMile from idea to MVP through 200+ interviews, and what the users taught me.</p></div><span class="arrow">read &rarr;</span></a>
+  </div>
+  <div class="case-links reveal" style="margin-top:1.6rem"><a href="https://medium.com/@ram.natrajhen" target="_blank">Read more on Medium &nearr;</a></div>
+</div></section>
+
+<!-- DEMOS -->
+<section><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Show, don't tell</span>
+    <h2>Demos &amp; walkthroughs.</h2>
+    <p>Short recordings of the products in action. <span style="color:var(--dim)">(Wire to your LinkedIn / Loom URLs.)</span></p>
+  </div>
+  <div class="vgrid reveal">
+    <a class="vcard" href="https://www.linkedin.com/in/ramnatrajhen" target="_blank"><span class="play">&#9658;</span><h4>Catching a deepfake, live</h4><p>2 min</p></a>
+    <a class="vcard" href="https://www.linkedin.com/in/ramnatrajhen" target="_blank"><span class="play">&#9658;</span><h4>The cognitive interlock in Claude</h4><p>3 min</p></a>
+    <a class="vcard" href="https://www.linkedin.com/in/ramnatrajhen" target="_blank"><span class="play">&#9658;</span><h4>ThinkHumanly, page by page</h4><p>2 min</p></a>
+  </div>
+</div></section>
+
+<!-- SELECTED WORK -->
+<section id="built"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">The full list</span>
+    <h2>Everything I've built.</h2>
+    <p>All of it in one place. Live demos, code, and the story behind each.</p>
+  </div>
+  <div class="grid">
+    <div class="tcard reveal"><span class="badge live">Live &middot; open source</span><h3>Humsana Swan</h3><p>Real-time deepfake voice detection through phonation physics. Explainable, self-hostable.</p><div class="links"><a href="https://humsana.com/swan.html" target="_blank">Live</a><a href="https://github.com/sriramnatrajhen/humsana-swan" target="_blank">GitHub</a></div></div>
+    <div class="tcard reveal d1"><span class="badge oss">Open source</span><h3>Humsana Voice</h3><p>Real-time PII detection in voice via acoustic texture. ~10ms, no transcription.</p><div class="links"><a href="https://humsana.com/voice.html" target="_blank">Live</a><a href="https://github.com/sriramnatrajhen/humsana-voice" target="_blank">GitHub</a></div></div>
+    <div class="tcard reveal d2"><span class="badge oss">Open source</span><h3>Cognitive Interlock (MCP)</h3><p>MCP server + local daemon that gates dangerous AI actions on fatigue. npm + pip.</p><div class="links"><a href="https://github.com/sriramnatrajhen/humsana-mcp" target="_blank">MCP</a><a href="https://github.com/sriramnatrajhen/humsana-daemon" target="_blank">Daemon</a></div></div>
+    <div class="tcard reveal"><span class="badge">Commercial</span><h3>Behavioural SDK</h3><p>Infers intent, stress, and readiness from interaction patterns. Real-time, privacy-first.</p><div class="links"><a href="https://humsana.com/partners.html" target="_blank">Overview</a></div></div>
+    <div class="tcard reveal d1"><span class="badge live">Live</span><h3>ThinkHumanly</h3><p>Screen-free critical-thinking &amp; AI-literacy books for kids, plus a companion app.</p><div class="links"><a href="https://thinkhumanly.co" target="_blank">Site</a></div></div>
+    <div class="tcard reveal d2"><span class="badge">Founder &middot; 8 yrs</span><h3>JourneyMile</h3><p>Behaviour-based travel planning. 200+ interviews, an ML preference engine, shaped by customer discovery.</p><div class="links"><a href="#case-jm">Story</a></div></div>
+  </div>
+</div></section>
+
+<!-- WHAT I'M LOOKING FOR -->
+<section id="looking"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">What I'm looking for</span>
+    <h2>The kinds of problems I enjoy.</h2>
+    <p>Less about a job title, more about the shape of the work.</p>
+  </div>
+  <div class="look-grid reveal">
+    <div class="lk">Building AI products from 0&rarr;1</div>
+    <div class="lk">Founder-mode environments</div>
+    <div class="lk">Technical product strategy</div>
+    <div class="lk">Behavioural systems</div>
+    <div class="lk">AI safety</div>
+    <div class="lk">Education</div>
+    <div class="lk">Real-world deployment</div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<div class="cta-band alt"><div class="wrap reveal">
+  <span class="kicker" style="justify-content:center">Let's build</span>
+  <h2 style="margin-top:1rem">Building AI products that need to actually ship? Let's talk.</h2>
+  <p>Founder-mode product and engineering, customer-obsessed, and built around trust. Working globally.</p>
+  <div class="contacts">
+    <a href="mailto:ram.natrajhen@gmail.com">Contact</a>
+    <a href="https://www.linkedin.com/in/ramnatrajhen" target="_blank">LinkedIn &nearr;</a>
+    <a href="https://github.com/sriramnatrajhen" target="_blank">GitHub &nearr;</a>
+    <a href="https://medium.com/@ram.natrajhen" target="_blank">Medium &nearr;</a>
+  </div>
+</div></div>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem">
+  <span>&copy; 2026 Ram Natrajhen</span>
+  <span class="mono">Built from scratch</span>
+</div></footer>
+
+<!-- ASK ABOUT MY WORK -->
+<button class="ai-fab" id="ai-fab" onclick="openAI()"><span class="d"></span> Ask about my work</button>
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-head"><div class="t"><span class="d"></span> Ask about my work</div><button class="x" onclick="closeAI()">&times;</button></div>
+  <div class="ai-body" id="ai-body"></div>
+  <div class="ai-sugg" id="ai-sugg"></div>
+  <div class="ai-input"><input id="ai-text" placeholder="Why neurosymbolic? Have you led teams?" onkeydown="if(event.key==='Enter')askAI()"><button onclick="askAI()">&uarr;</button></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
