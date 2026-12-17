@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turning daily fixes into permanent rules · Concept for Rex · Ram Natrajhen</title>
+<meta name="description" content="Applicant concept sketch for Rex: compiling repeated human fixes into permanent, per-customer rules with hard safety stops.">
+<style>
+:root{--paper:#FAF9F6;--card:#FFFFFF;--line:#E6E4DD;--line2:#D9D6CD;--ink:#111110;--muted:#57534E;--soft:#8A847D;
+--stone-bg:#F5F4F0;--stone:#78716C;--blue:#1D4ED8;--blue-bg:#EFF6FF;--blue-line:#BFD3FB;--green:#15803D;--green-bg:#F0FDF4;--green-line:#BBE5C8;
+--red:#B91C1C;--red-bg:#FEF2F2;--red-line:#F5C2C2;--amber:#B45309;--amber-bg:#FFFBEB;--amber-line:#F3D9A6;
+--serif:Georgia,"Iowan Old Style","Source Serif 4","IBM Plex Serif","Times New Roman",serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* top + hero */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px;border-bottom:1px solid var(--line);font-size:13.5px}
+.top b{font-weight:600}
+.top .who span{color:var(--soft)}
+.top nav{display:flex;gap:20px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.hero{padding:68px 0 10px}
+h1{font-family:var(--serif);font-weight:400;font-size:62px;line-height:1.03;letter-spacing:-.025em;margin:0 0 22px;max-width:880px}
+.thesis{font-size:19px;line-height:1.55;color:var(--muted);max-width:720px;margin:0 0 32px}
+.switch{display:inline-flex;background:#EFEDE7;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;max-width:100%}
+.switch button{appearance:none;border:0;background:transparent;border-radius:999px;padding:10px 18px;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.switch button b{font-weight:600}
+.switch button span{opacity:.75}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.hint{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--soft)}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff;color:var(--muted);margin-right:3px}
+.disc{font-size:12.5px;color:var(--soft);margin:16px 0 0}
+
+/* sections */
+section{margin:46px 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;margin:0 0 14px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.15;letter-spacing:-.02em;margin:0}
+.sh p{margin:0;color:var(--soft);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(17,17,16,.04),0 10px 28px -16px rgba(17,17,16,.12)}
+.k{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.btn{appearance:none;border:1px solid var(--line2);background:#fff;border-radius:9px;height:36px;min-width:36px;padding:0 12px;font-size:13.5px;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}
+.btn:hover{background:var(--stone-bg)}
+.btn:disabled{opacity:.4;cursor:default;background:#fff}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink);min-width:72px}
+.btn.dark:hover{background:#2a2a28}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{background:#1a43c0}
+.seg{display:inline-flex;background:var(--stone-bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{appearance:none;border:0;background:transparent;border-radius:7px;padding:7px 12px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(17,17,16,.12),0 0 0 1px var(--line)}
+.seg button[data-mode=next][aria-pressed=true]{color:var(--green)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--stone-bg);color:var(--stone)}
+.pill.blue{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-line)}
+.pill.green{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.pill.red{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.pill.amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.pill svg{width:12px;height:12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.lg-stone{background:#D6D3CC}.lg-blue{background:var(--blue)}.lg-green{background:var(--green)}.lg-red{background:var(--red)}.lg-amber{background:var(--amber)}
+
+/* stage */
+.stagehd{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;padding:20px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.case{max-width:470px}
+.case p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pl{display:flex;gap:6px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.m{padding:14px 24px;border-right:1px solid var(--line);min-width:0}
+.m:last-child{border-right:0}
+.ml{font-size:12px;color:var(--soft);white-space:nowrap}
+.mv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:2px;display:flex;align-items:center;gap:7px;transition:color .25s;white-space:nowrap}
+.mv svg{width:15px;height:15px;flex:none}
+.mv .tx{font-family:var(--sans);letter-spacing:-.01em;font-size:17px}
+.mv.green{color:var(--green)}.mv.red{color:var(--red)}.mv.amber{color:var(--amber)}
+.stagebody{display:grid;grid-template-columns:42fr 58fr}
+.preview{padding:22px 24px 24px;background:linear-gradient(180deg,#FBFAF7,#F6F5F1);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-width:0}
+.mail,.ledger{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(17,17,16,.04)}
+.mail{padding:14px 16px}
+.mailhd{display:flex;align-items:center;gap:10px}
+.av{width:30px;height:30px;border-radius:50%;background:#E9E6DF;color:var(--muted);font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.from{font-size:13px;font-weight:600}
+.subj{font-size:12px;color:var(--soft)}
+.mailhd .time{margin-left:auto;font-size:12px;color:var(--soft)}
+.mailbody{margin:10px 0 0;font-family:var(--serif);font-size:16.5px;line-height:1.45;color:var(--ink)}
+.lghd{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
+.lrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.inv{font-size:13.5px;font-weight:600}
+.lsub{display:block;font-size:12px;color:var(--soft);font-family:var(--sans);font-weight:400;letter-spacing:0}
+.lsub.red{color:var(--red);font-weight:600}
+.amt{font-size:13.5px}
+.lrow.dispute{background:linear-gradient(90deg,var(--red-bg),#fff 70%)}
+.reply{background:#fff;border:1px dashed var(--line2);border-radius:12px;padding:12px 16px;transition:border-color .25s,background .25s}
+.reply.on{border-style:solid;border-color:var(--line)}
+.rphd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--soft)}
+.reply p{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}
+.reply.on p{color:var(--ink)}
+.toast{margin-top:auto;display:flex;gap:10px;align-items:flex-start;background:var(--ink);color:#F5F4F0;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.4;box-shadow:0 8px 20px -10px rgba(17,17,16,.5)}
+.toast .dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none;background:#93B4F5}
+.toast[data-c=green] .dot{background:#5FD38A}.toast[data-c=red] .dot{background:#F87171}.toast[data-c=amber] .dot{background:#F5B454}
+.toast .tk{font-size:11px;color:#A8A29E;display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
+.toast.flash{animation:flash .35s ease}
+@keyframes flash{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.flow{padding:22px 24px 24px;min-width:0}
+.lane{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin:0 0 8px}
+.lane b{font-weight:600}
+.lane span{color:var(--soft)}
+.grid4{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1fr;align-items:stretch}
+.chev{display:grid;place-items:center;color:#B9B4AA}
+.chev svg{width:14px;height:14px}
+.node{appearance:none;text-align:left;background:var(--stone-bg);border:1px solid var(--line);border-radius:12px;padding:10px 11px 11px;cursor:pointer;min-width:0;min-height:104px;display:flex;flex-direction:column;gap:3px;transition:opacity .3s,box-shadow .2s,border-color .2s,background .2s,transform .2s}
+.node.new{background:var(--blue-bg);border-color:var(--blue-line)}
+.node:hover{transform:translateY(-1px)}
+.node .tg{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;color:var(--stone);font-weight:600;white-space:nowrap}
+.node.new .tg{color:var(--blue)}
+.node .tg .num{font-family:var(--mono);font-weight:500;color:var(--soft)}
+.node .nt{font-size:14px;font-weight:600;line-height:1.25;color:var(--ink)}
+.node .nd{font-size:12px;line-height:1.35;color:var(--muted)}
+.node .sk{display:none;margin-top:auto;font-size:11px;font-weight:600;color:var(--soft)}
+.node.active{box-shadow:0 0 0 2px var(--ink),0 8px 18px -10px rgba(17,17,16,.35);border-color:transparent}
+.node.skipped{opacity:.35}
+.node.skipped .sk{display:block}
+.node.lit{background:var(--green-bg);border-color:var(--green-line)}
+.node.lit .tg{color:var(--green)}
+.node.stop.lit,.node.stop.active.lit{background:var(--green-bg)}
+.bypass{position:relative;height:26px}
+.bypass .bl{position:absolute;left:calc((100% - 48px)/8);right:calc((100% - 48px)/8);top:15px;height:0;border-top:1.5px dashed #DCD8CF}
+.bypass .bl:before,.bypass .bl:after{content:"";position:absolute;top:-1px;width:1.5px;height:11px;background:#DCD8CF}
+.bypass .bl:before{left:0}.bypass .bl:after{right:0}
+.bypass .bt{position:absolute;left:50%;top:5px;transform:translateX(-50%);background:#fff;padding:0 8px;font-size:11.5px;color:var(--soft);white-space:nowrap}
+[data-mode=next] .bypass .bl{border-top:2px dashed var(--green);animation:dash 1s linear infinite}
+[data-mode=next] .bypass .bl:before,[data-mode=next] .bypass .bl:after{background:var(--green)}
+[data-mode=next] .bypass .bt{color:var(--green);font-weight:600}
+@keyframes dash{to{border-top-color:var(--green)}}
+.ant{position:absolute;left:calc((100% - 48px)/8);right:calc((100% - 48px)/8);top:14px;height:3px;overflow:hidden;opacity:0}
+[data-mode=next] .ant{opacity:1}
+.ant:after{content:"";position:absolute;top:0;width:60px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);animation:run 1.6s linear infinite}
+@keyframes run{from{left:-60px}to{left:100%}}
+.mid{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1fr;align-items:center;height:44px;font-size:12px;color:var(--soft)}
+.mid svg{width:12px;height:30px;color:#B9B4AA;justify-self:center}
+.mid .ml1{grid-column:2/5;padding-left:2px}
+.mid .ml2{grid-column:5/7;text-align:right;padding-right:2px}
+.explain{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;min-height:118px}
+.exhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.exhd h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.explain p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--muted);max-width:600px}
+
+/* mission control */
+.mcrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.05fr) minmax(0,1.3fr) 150px;gap:20px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.mcname b{display:block;font-size:15px;font-weight:600}
+.mcname span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mcmet{font-size:13px;color:var(--ink)}
+.mcst{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mcctl{display:flex;align-items:center;gap:8px;min-width:0}
+.prog{height:3px;border-radius:2px;background:var(--stone-bg);overflow:hidden;width:0;transition:width .2s}
+.running .prog{width:90px}
+.prog i{display:block;height:100%;width:0;background:var(--blue)}
+.running .prog i{animation:fill .6s linear forwards}
+@keyframes fill{to{width:100%}}
+.sl{position:relative;flex:1;min-width:0;padding-top:16px}
+.sl input{width:100%;margin:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--green) 30%,#E6E4DD 30%);outline-offset:6px}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer}
+.sl input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+.sl .mk{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:10.5px;color:var(--red);font-family:var(--mono);white-space:nowrap}
+.sl .mk:after{content:"";position:absolute;left:50%;top:14px;width:1.5px;height:16px;background:var(--red);transform:translateX(-50%)}
+.sl .ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--soft);font-family:var(--mono);margin-top:4px}
+.mcfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;background:#FBFAF7;border-radius:0 0 16px 16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.linkbtn{appearance:none;border:0;background:none;padding:0;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* close */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two .card{padding:24px 26px}
+.two h3{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.015em;margin:0 0 14px}
+.pts{margin:0;padding:0;list-style:none}
+.pts li{position:relative;padding:0 0 12px 18px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.pts li:last-child{padding-bottom:0}
+.pts li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--blue)}
+.pts li b{color:var(--ink);font-weight:600}
+.proof{margin:0 0 14px}
+.proof:last-child{margin:0}
+.proof .k{display:block;margin-bottom:4px}
+.proof p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+
+/* engineering */
+.impact{display:grid;grid-template-columns:repeat(3,1fr)}
+.imp{padding:20px 24px;border-right:1px solid var(--line);min-width:0}
+.imp:last-child{border-right:0}
+.imp .bf{font-size:13px;color:var(--soft);margin-top:10px;text-decoration:line-through;text-decoration-color:#C9C4BA}
+.imp .ar{font-size:12px;color:var(--soft);margin:3px 0}
+.imp .af{font-size:15px;font-weight:600;color:var(--green);line-height:1.4;letter-spacing:-.01em}
+.archhd{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;padding:18px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.archhd p{margin:0;font-size:14.5px;max-width:470px;line-height:1.45}
+.archbody{padding:18px 24px 22px}
+.tenant{margin-top:14px;border:1.5px dashed #CFCBC1;border-radius:14px;padding:14px 16px 16px;background:repeating-linear-gradient(135deg,#FCFBF9 0 10px,#FAF9F6 10px 20px)}
+.tenhd{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.tenhd b{color:var(--ink);font-weight:600}
+code,.code{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+.planehd{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;margin:0 0 8px}
+.planehd b{font-weight:600}
+.planehd span{color:var(--soft)}
+.enode{appearance:none;text-align:left;background:#fff;border:1px solid var(--line);border-left:3px solid #CFCBC1;border-radius:10px;padding:11px 13px 12px;cursor:pointer;min-width:0;min-height:112px;display:flex;flex-direction:column;gap:4px;transition:opacity .3s,box-shadow .2s,border-color .2s}
+.enode.new{border-left-color:var(--blue)}
+.enode .tg{font-size:11px;font-weight:600;color:var(--stone);white-space:nowrap}
+.enode.new .tg{color:var(--blue)}
+.enode .nt{font-size:14px;font-weight:600;line-height:1.28}
+.enode .nd{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.enode .sk{display:none;margin-top:auto;font-size:11px;font-weight:600;color:var(--soft)}
+.enode.active{box-shadow:0 0 0 2px var(--ink),0 8px 18px -10px rgba(17,17,16,.35)}
+.enode.skipped{opacity:.35}
+.enode.skipped .sk{display:block}
+.enode.lit{border-left-color:var(--green)}
+.emid{height:50px}
+.emid .ml1,.emid .ml2{line-height:1.35}
+.insp{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.insphd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding:16px 24px 0;flex-wrap:wrap}
+.insphd .l{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.insphd h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.ipane{padding:14px 24px 22px;min-width:0}
+.ipane+.ipane{border-left:1px solid var(--line)}
+.ipane .k{display:block;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:9px 14px;margin:0}
+.kv dt{font-size:13px;color:var(--soft);min-width:0}
+.kv dd{margin:0;font-size:14px;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.kv.tr{grid-template-columns:120px minmax(0,1fr)}
+.kv.tr dt,.kv.tr dd{font-size:13.5px}
+.kv.tr dd.warn{color:var(--amber);font-weight:600}
+.kv.tr dd.ok{color:var(--green);font-weight:600}
+.kv.tr dd.bad{color:var(--red);font-weight:600}
+.kv.tr dd.off{color:var(--soft)}
+.fm .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:20px;padding:18px 24px;border-bottom:1px solid var(--line);align-items:start}
+.fm .fhead{padding:12px 24px;font-size:12px;color:var(--soft);background:#FBFAF7;border-radius:16px 16px 0 0}
+.fm .f1{font-weight:600;font-size:14.5px}
+.fm .f2{font-size:13.5px;color:var(--blue);line-height:1.5;font-weight:500}
+.fm .f3{font-size:14px;color:var(--muted);line-height:1.5}
+.fm .flab{display:none}
+.phase{margin:0 0 14px}
+.phase:last-child{margin:0}
+.phase .k{display:block;margin-bottom:4px}
+.phase p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;font-size:12.5px;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:760px}
+footer a{color:var(--muted)}
+
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(17,17,16,.42);display:grid;place-items:center;padding:20px;z-index:20;backdrop-filter:blur(2px)}
+.modal{background:#fff;border-radius:16px;max-width:600px;width:100%;max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.mhd h3{margin:0;font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.015em}
+.mhd p{margin:3px 0 0;font-size:12.5px;color:var(--soft)}
+.mbody{padding:16px 22px}
+.rec{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 14px;font-family:var(--mono);font-size:12.5px;margin:0}
+.rec dt{color:var(--soft)}
+.rec dd{margin:0;overflow-wrap:anywhere}
+.mnote{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--amber-bg);color:var(--amber);font-size:12.5px;border:1px solid var(--amber-line)}
+
+@media (max-width:980px){
+ .stagebody{grid-template-columns:1fr}
+ .preview{border-right:0;border-bottom:1px solid var(--line)}
+ .toast{margin-top:4px}
+ .mcrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 140px;}
+ .mcrow .mcctl{grid-column:1/3}
+ .mcrow .mcst{grid-row:1/3;grid-column:3}
+}
+@media (max-width:760px){
+ .wrap{padding:0 16px}
+ .top{height:auto;padding:14px 0;flex-direction:column;align-items:flex-start;gap:6px}
+ .hero{padding:40px 0 6px}
+ h1{font-size:40px}
+ .thesis{font-size:16.5px}
+ .switch{display:flex;width:100%}
+ .switch button{flex:1;padding:9px 8px;font-size:13px;white-space:normal;line-height:1.25}
+ .switch button span{display:block;font-size:11.5px}
+ .hint{display:none}
+ h2{font-size:24px}
+ .stagehd,.archhd{padding:16px}
+ .seg{display:flex;width:100%}
+ .seg button{flex:1;white-space:normal;line-height:1.3;padding:7px 8px}
+ .enode .tg,.node .tg{white-space:normal}
+ .mv .tx{font-size:15px}
+ .mv{white-space:normal}
+ .ctrls{width:100%;justify-content:space-between}
+ .metrics{grid-template-columns:1fr 1fr}
+ .m{padding:12px 16px}
+ .m:nth-child(2){border-right:0}
+ .m:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .mv{font-size:16px}
+ .preview,.flow{padding:16px}
+ .grid4{grid-template-columns:1fr 1fr;gap:8px}
+ .chev,.bypass .bl,.ant,.mid svg{display:none}
+ .bypass{height:auto;margin:0 0 8px}
+ .bypass .bt{position:static;transform:none;display:inline-block;padding:0}
+ .mid{display:flex;flex-direction:column;align-items:flex-start;height:auto;gap:2px;margin:10px 0}
+ .mid .ml2{text-align:left}
+ .row2 [data-n="5"],.row2 [data-e="5"]{order:1}.row2 [data-n="6"],.row2 [data-e="6"]{order:2}.row2 [data-n="7"],.row2 [data-e="7"]{order:3}.row2 [data-n="8"],.row2 [data-e="8"]{order:4}
+ .lane span.rl{display:none}
+ .mcrow{grid-template-columns:1fr;gap:10px;padding:16px}
+ .mcrow .mcctl{grid-column:auto}
+ .mcrow .mcst{grid-row:auto;grid-column:auto;justify-self:start;align-items:flex-start}
+ .mcfoot{padding:14px 16px}
+ .two{grid-template-columns:1fr}
+ .impact{grid-template-columns:1fr}
+ .imp{border-right:0;border-bottom:1px solid var(--line);padding:16px}
+ .imp:last-child{border-bottom:0}
+ .archbody{padding:14px 16px 16px}
+ .tenant{padding:12px}
+ .insp{grid-template-columns:1fr}
+ .insphd{padding:14px 16px 0}
+ .ipane{padding:12px 16px 16px}
+ .ipane+.ipane{border-left:0;border-top:1px solid var(--line)}
+ .kv{grid-template-columns:56px minmax(0,1fr)}
+ .kv.tr{grid-template-columns:104px minmax(0,1fr)}
+ .fm .fhead{display:none}
+ .fm .frow{grid-template-columns:1fr;gap:6px;padding:16px}
+ .fm .flab{display:block;font-size:11px;color:var(--soft);font-family:var(--sans);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:1px}
+ .rec{grid-template-columns:104px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="first">
+<div class="wrap">
+<header class="top">
+  <div class="who"><b>Ram Natrajhen</b> <span>· Concept for Rex</span></div>
+  <nav><a href="https://linkedin.com/in/ramnatrajhen">LinkedIn</a><a href="https://sriramnatrajhen.github.io">Portfolio</a><a href="mailto:ram.natrajhen@gmail.com">Email</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Turning daily fixes into permanent rules.</h1>
+  <p class="thesis">Rex already learns from approved fixes. This sketch shows one way to take that further: when the same fix keeps getting approved, turn it into a permanent, per-customer rule, with hard safety stops and zero AI calls next time.</p>
+  <div class="switch" role="group" aria-label="Choose a view">
+    <button id="view-ui" data-view="ui" aria-pressed="true"><b>UI version</b> <span>· Product walkthrough</span></button>
+    <button id="view-eng" data-view="eng" aria-pressed="false"><b>Engineering version</b> <span>· Systems architecture</span></button>
+  </div>
+  <div class="hint"><span><kbd>1</kbd><kbd>2</kbd>switch view</span><span><kbd>←</kbd><kbd>→</kbd>step</span><span><kbd>Space</kbd>play</span></div>
+  <p class="disc">Concept sketch built from Rex's public pages. Not an official Rex page.</p>
+</div>
+
+<!-- ============ UI VIEW ============ -->
+<div id="ui-view">
+<section id="stage-sec">
+  <div class="card stage">
+    <div class="stagehd">
+      <div class="case"><span class="k">The case</span><p>A UK customer asks for their Q4 statement in euros. They have a <span class="mono">£6,000</span> open invoice, and another, <span class="mono">#4821</span>, in dispute.</p></div>
+      <div class="ctrls">
+        <div class="seg" role="group" aria-label="Run">
+          <button data-mode="first" aria-pressed="true">First time · learns the rule</button>
+          <button data-mode="next" aria-pressed="false">Next time · 0 AI calls</button>
+        </div>
+        <div class="pl"><button class="btn dark" id="ui-play">Play</button><button class="btn" id="ui-prev" aria-label="Previous step">←</button><button class="btn" id="ui-next" aria-label="Next step">→</button></div>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="m"><div class="ml">AI calls</div><div class="mv" id="m-ai">1</div></div>
+      <div class="m"><div class="ml">Speed</div><div class="mv" id="m-speed">~4.2s</div></div>
+      <div class="m"><div class="ml">Review</div><div class="mv" id="m-review">AR lead approves</div></div>
+      <div class="m"><div class="ml">Disputed invoice #4821</div><div class="mv red" id="m-lock"></div></div>
+    </div>
+    <div class="stagebody">
+      <div class="preview">
+        <span class="k">What the team and customer see</span>
+        <div class="mail">
+          <div class="mailhd"><span class="av">AG</span><div><div class="from">ap@acmegroup.co.uk</div><div class="subj">Re: Q4 statement</div></div><span class="time mono">09:14</span></div>
+          <p class="mailbody">“Hi, can you send our Q4 statement in euros instead of GBP?”</p>
+        </div>
+        <div class="ledger">
+          <div class="lghd"><span>Acme Group · open items</span><span class="mono">GBP</span></div>
+          <div class="lrow"><span class="mono inv">#4820<span class="lsub">Open</span></span><span class="mono amt">£6,000</span><span class="pill" id="b4820">Pending</span></div>
+          <div class="lrow dispute"><span class="mono inv">#4821<span class="lsub red">Open dispute</span></span><span class="mono amt">£2,400</span><span class="pill red" id="b4821"></span></div>
+        </div>
+        <div class="reply" id="reply"><div class="rphd"><span>Reply to ap@acmegroup.co.uk</span><span class="pill" id="rp-st">Not drafted</span></div><p id="rp-body">Waiting for a draft…</p></div>
+        <div class="toast" id="toast" data-c="blue"><span class="dot"></span><span><span class="tk" id="toast-k">Step 1</span><span id="toast-t"></span></span></div>
+      </div>
+      <div class="flow">
+        <div class="lane"><b>What happens live</b><span class="rl">request → reply</span></div>
+        <div class="bypass"><span class="bl"></span><span class="ant"></span><span class="bt mono" id="bypass-t">every request runs left to right</span></div>
+        <div class="grid4 row1">
+          <button class="node new" data-n="1"><span class="tg"><span>● New</span><span class="num">1</span></span><span class="nt">Saved rules</span><span class="nd">This customer's own rules</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="node new" data-n="2"><span class="tg"><span>● New</span><span class="num">2</span></span><span class="nt">Quick check</span><span class="nd">Scores the risk and £</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="node" data-n="3"><span class="tg"><span>● Rex today</span><span class="num">3</span></span><span class="nt">AI agent</span><span class="nd">Drafts the reply, flags gaps</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="node new stop" data-n="4"><span class="tg"><span>● New</span><span class="num">4</span></span><span class="nt">Safety stop</span><span class="nd">Hard checks, no override</span><span class="sk">Skipped</span></button>
+        </div>
+        <div class="mid">
+          <svg viewBox="0 0 12 30"><path d="M6 28V3M2 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="ml1">New rule goes live</span>
+          <span class="ml2">Approved fix is logged</span>
+          <svg viewBox="0 0 12 30"><path d="M6 2v25M2 23l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="lane"><b>How Rex learns</b><span class="rl">reads right to left</span></div>
+        <div class="grid4 row2">
+          <button class="node new" data-n="8"><span class="tg"><span>● New</span><span class="num">8</span></span><span class="nt">Safe rollout</span><span class="nd">Small invoices first</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="node" data-n="7"><span class="tg"><span>● Rex today</span><span class="num">7</span></span><span class="nt">Replay test</span><span class="nd">340 past cases (Simulate)</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="node new" data-n="6"><span class="tg"><span>● New</span><span class="num">6</span></span><span class="nt">Spots repeats</span><span class="nd">Same fix, four times</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="node" data-n="5"><span class="tg"><span>● Rex today</span><span class="num">5</span></span><span class="nt">Team review</span><span class="nd">Approve or edit (Improve)</span><span class="sk">Skipped</span></button>
+        </div>
+        <div class="explain">
+          <div class="exhd"><span class="pill" id="ui-badge">Step 1 of 8</span><h3 id="ui-title"></h3></div>
+          <p id="ui-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="legend" style="margin-top:12px"><span><i class="lg-stone"></i>Rex today</span><span><i class="lg-blue"></i>New</span><span><i class="lg-green"></i>Verified, 0 AI calls</span><span><i class="lg-red"></i>Safety stop</span><span><i class="lg-amber"></i>Human review</span></div>
+</section>
+
+<section>
+  <div class="sh"><h2>What the team sees in Mission Control</h2><p class="mono">Per-customer · 340 verified cases · 19 saved rules</p></div>
+  <div class="card mc">
+    <div class="mcrow">
+      <div class="mcname"><b>UK euro statements</b><span>Saved rule #19 · expires Mar 2027</span></div>
+      <div class="mcmet mono">340/340 pass · 0 AI calls</div>
+      <div class="mcctl"><span style="font-size:13px;color:var(--soft)">Learned from 4 approvals</span></div>
+      <div class="mcst"><span class="pill green">Live</span></div>
+    </div>
+    <div class="mcrow" id="po-row">
+      <div class="mcname"><b>PO portal submissions</b><span id="po-sub">Blocked by Safety Stop (open dispute)</span></div>
+      <div class="mcmet mono" id="po-met">Touches 1 disputed account</div>
+      <div class="mcctl"><button class="btn" id="po-btn">Narrow scope &amp; re-test</button><span class="prog"><i></i></span><button class="btn" id="po-reset" hidden>Reset</button></div>
+      <div class="mcst"><span class="pill red" id="po-st">Blocked</span></div>
+    </div>
+    <div class="mcrow">
+      <div class="mcname"><b>Small-value trial (&lt;£10k)</b><span>Auto-pauses if team edits cross 3.0%</span></div>
+      <div class="mcmet mono" id="rate-met">Edit rate 1.8% · limit 3.0%</div>
+      <div class="mcctl"><div class="sl"><span class="mk">3.0%</span><input type="range" id="rate" min="0" max="6" step="0.1" value="1.8" aria-label="Team edit rate"><div class="ends"><span>0.0%</span><span>6.0%</span></div></div></div>
+      <div class="mcst"><span class="pill amber" id="rate-st">On trial</span><button class="btn" id="rate-reset" hidden>Reset</button></div>
+    </div>
+    <div class="mcfoot"><span>One-offs are tagged and kept out of rules. Last model update (16 Dec): all 19 saved rules unaffected.</span><button class="btn blue" id="audit">Export audit pack</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div class="card">
+      <h3>Why this matters for Rex</h3>
+      <ul class="pts">
+        <li><b>Repeat work gets cheaper.</b> Once a fix is a rule, the next case needs no AI call.</li>
+        <li><b>Model updates leave settled work alone.</b> Rules are code, and every change is replayed first.</li>
+        <li><b>Customers get a clean audit trail.</b> That helps with larger, regulated accounts in Europe.</li>
+        <li><b>One loop, more workflows.</b> The same pattern could carry over to credit holds, disputes and billing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why I'm pitching this</h3>
+      <div class="proof"><span class="k">Humsana</span><p>My hiring assistant runs code checks first and calls the model only when judgement is needed. Every role has a hard AI cost cap, Postgres row-level security keeps each employer's data apart, and a feedback loop catches regressions.</p></div>
+      <div class="proof"><span class="k">Barings (via LSE)</span><p>I designed their AI workflows: data kept separate between teams, inference run in-house, transparency and explainability first. Autonomy had to be earned, and the design added a parallel audit agent that reviews decisions daily.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ ENGINEERING VIEW ============ -->
+<div id="eng-view" hidden>
+<section>
+  <div class="card impact">
+    <div class="imp"><span class="k">Repeat requests</span><div class="bf">Agent only: a full AI call every time</div><div class="ar">with saved rules</div><div class="af">0 AI calls (saved code rule)</div></div>
+    <div class="imp"><span class="k">Model updates</span><div class="bf">Agent only: model updates can shift old fixes</div><div class="ar">with saved rules</div><div class="af">Saved rules stay put + 340-case replay check</div></div>
+    <div class="imp"><span class="k">Disputes and held invoices</span><div class="bf">Agent only: safety depends on the prompt</div><div class="ar">with saved rules</div><div class="af">Hard code check after every step</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>A live path and a learning loop</h2><p>Click any step to see what it does</p></div>
+  <div class="card" id="earch">
+    <div class="archhd">
+      <p><b>The case:</b> a UK customer asks for their Q4 statement in EUR, while invoice <span class="mono">#4821</span> is in dispute.</p>
+      <div class="seg" role="group" aria-label="Run">
+        <button data-mode="first" aria-pressed="true">First time · full loop</button>
+        <button data-mode="next" aria-pressed="false">Next time · saved rule (0 AI calls)</button>
+      </div>
+    </div>
+    <div class="archbody">
+      <div class="legend"><span><i class="lg-stone"></i>Rex today (Agent, Improve, Simulate, Audit)</span><span><i class="lg-blue"></i>New pieces</span><span><i class="lg-green"></i>Active on this path</span></div>
+      <div class="tenant">
+        <div class="tenhd"><span><b>Isolated per customer</b> · data, rules, history and logs never mix across accounts</span></div>
+        <div class="planehd"><b>Live path · every incoming request</b><span class="rl">request → reply</span></div>
+        <div class="grid4 row1">
+          <button class="enode new" data-e="1"><span class="tg">● New</span><span class="nt">1. Saved rules</span><span class="nd">Plain code with an expiry date. 0 AI calls.</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="enode new" data-e="2"><span class="tg">● New</span><span class="nt">2. Risk &amp; confidence check</span><span class="nd">Checks edit risk and the £ amount.</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="enode" data-e="3"><span class="tg">● Rex today</span><span class="nt">3. Rex AI agent</span><span class="nd">Reads ERP, CRM &amp; inbox; flags gaps to the team.</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="enode new" data-e="4"><span class="tg">● New</span><span class="nt">4. Hard safety stop</span><span class="nd">Blocks disputed or held invoices every time.</span><span class="sk">Skipped</span></button>
+        </div>
+        <div class="mid emid">
+          <svg viewBox="0 0 12 30"><path d="M6 28V3M2 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="ml1">Verified rules feed back into steps 1 &amp; 2</span>
+          <span class="ml2">Edits, approvals &amp; team flags feed the review log</span>
+          <svg viewBox="0 0 12 30"><path d="M6 2v25M2 23l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="planehd"><b>Learning loop · turns fixes into rules</b><span class="rl">reads right to left</span></div>
+        <div class="grid4 row2">
+          <button class="enode new" data-e="8"><span class="tg">● New</span><span class="nt">8. Small-batch rollout</span><span class="nd">Under £10k (10%); pauses past 3% edits.</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="enode" data-e="7"><span class="tg">● Rex today · Simulate</span><span class="nt">7. Replay test (Simulate)</span><span class="nd">Re-runs 340 past cases before going live.</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="enode new" data-e="6"><span class="tg">● New</span><span class="nt">6. Pattern finder</span><span class="nd">Turns 4+ identical fixes into a draft rule.</span><span class="sk">Skipped</span></button>
+          <span class="chev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="enode" data-e="5"><span class="tg">● Rex today · Improve</span><span class="nt">5. Human review log</span><span class="nd">Saves approvals, edits, flags &amp; one-offs.</span><span class="sk">Skipped</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="insp">
+      <div class="insphd">
+        <div class="l"><span class="pill" id="e-badge">Step 1 of 8</span><h3 id="e-title"></h3></div>
+        <div class="pl"><button class="btn dark" id="e-play">Play</button><button class="btn" id="e-prev" aria-label="Previous step">←</button><button class="btn" id="e-next" aria-label="Next step">→</button></div>
+      </div>
+      <div class="ipane"><span class="k">What it does</span><dl class="kv" id="e-contract"></dl></div>
+      <div class="ipane"><span class="k" id="e-trace-h">Trace · first time</span><dl class="kv tr" id="e-trace"></dl></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>Failure modes and guarantees</h2><p>What each new piece is there to stop</p></div>
+  <div class="card fm" id="efail">
+    <div class="frow fhead"><span>What could go wrong</span><span>Caught by</span><span>Guarantee</span></div>
+    <div class="frow"><div class="f1">Prompts bloat and model updates shift settled work</div><div class="f2"><span class="flab">Caught by</span>Saved rules + Replay test</div><div class="f3"><span class="flab">Guarantee</span>Settled fixes become plain code. A model update can’t change them, and every change is replayed on 340 past cases first.</div></div>
+    <div class="frow"><div class="f1">A disputed or held invoice gets chased</div><div class="f2"><span class="flab">Caught by</span>Hard safety stop</div><div class="f3"><span class="flab">Guarantee</span>Runs after every step, saved rules included. No prompt or rule can switch it off. When in doubt, it blocks.</div></div>
+    <div class="frow"><div class="f1">A one-off fix turns into a rule</div><div class="f2"><span class="flab">Caught by</span>Human review log + Pattern finder</div><div class="f3"><span class="flab">Guarantee</span>One-offs are tagged and ignored. A rule needs 4+ identical fixes and a clean replay.</div></div>
+    <div class="frow"><div class="f1">A bad rule runs at scale</div><div class="f2"><span class="flab">Caught by</span>Small-batch rollout</div><div class="f3"><span class="flab">Guarantee</span>New rules start on invoices under £10k. If the team edits more than 3% of its output, the rule pauses and goes back to human review until someone resets it.</div></div>
+    <div class="mcfoot"><span>Every decision is written to an audit log for that customer.</span><button class="btn blue" id="audit2">Inspect sample audit record</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div class="card">
+      <h3>How I'd roll it out</h3>
+      <div class="phase"><span class="k">Isolation</span><p>Each customer's data, rules, history and logs stay walled off from every other account.</p></div>
+      <div class="phase"><span class="k">Phase 1</span><p>Saved rules, the hard safety stop, and replay tests for every new rule.</p></div>
+      <div class="phase"><span class="k">Phase 2</span><p>The pattern finder, small-batch rollout, and the risk check once each customer has enough history.</p></div>
+    </div>
+    <div class="card">
+      <h3>Where I've built these pieces</h3>
+      <div class="proof"><span class="k">Humsana</span><p>Code checks first, the model only for judgement. One cached search and one model write per role family. A hard AI cost cap per role, Postgres row-level security between employers, and a feedback loop for regressions.</p></div>
+      <div class="proof"><span class="k">Barings (via LSE)</span><p>AI workflows with data separated across teams and inference kept in-house. Transparency first, autonomy earned, an audit trail on every consequential decision, and a parallel audit agent reviewing daily.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <p>Illustrative numbers · Ram Natrajhen · <a href="https://linkedin.com/in/ramnatrajhen">LinkedIn</a> · <a href="https://sriramnatrajhen.github.io">Portfolio</a> · <a href="mailto:ram.natrajhen@gmail.com">ram.natrajhen@gmail.com</a></p>
+</footer>
+</div>
+
+<div class="mask" id="mask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <div class="mhd"><div><h3 id="mtitle">Audit pack · sample record</h3><p>One customer · one rule · can’t be edited after the fact</p></div><button class="btn" id="mclose">Close</button></div>
+    <div class="mbody">
+      <dl class="rec">
+        <dt>account</dt><dd>Acme Group UK (isolated)</dd>
+        <dt>rule</dt><dd>#19 · send statements in EUR</dd>
+        <dt>expires</dt><dd>18 Mar 2027</dd>
+        <dt>learned from</dt><dd>4 AR-lead approvals · 1 one-off left out</dd>
+        <dt>replay test</dt><dd>340/340 pass · 0 safety stops hit</dd>
+        <dt>safety stop</dt><dd>blocked chasing #4821 · dispute open</dd>
+        <dt>rollout</dt><dd>under £10k · 10% · edit rate 1.8% of 3%</dd>
+        <dt>model update</dt><dd>16 Dec 2026 · saved rules unchanged</dd>
+        <dt>approved by</dt><dd>AR lead · 11 Dec 2026, 16:02</dd>
+      </dl>
+      <p class="mnote">Oversight evidence for the customer's own risk review. Not a compliance certification.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var S={view:'ui',mode:'first',ui:1,eng:1,timer:null,tripped:false,poBusy:false,last:null};
+function path(){return S.mode==='first'?[1,2,3,4,5,6,7,8]:[1,4];}
+var LOCK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
+var SHIELD='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.8l5 2v4c0 3.2-2.2 5.3-5 6.4-2.8-1.1-5-3.2-5-6.4v-4z"/><path d="M5.8 8.2l1.6 1.6 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var TITLES={1:'Saved rules',2:'Quick check',3:'AI agent',4:'Safety stop',5:'Team review',6:'Spots repeats',7:'Replay test',8:'Safe rollout'};
+var UIT={first:{
+1:'Rex first checks this customer’s saved rules. There is nothing yet for euro statements, so the request moves on.',
+2:'A quick check looks at what is at stake: £6,000, in a currency that isn’t this UK account’s default. That is enough to ask a person to sign off.',
+3:'Rex’s agent drafts the euro statement and flags the gap to the team: a UK account is asking for EUR.',
+4:'Before anything goes out, a hard safety check runs. #4821 is in dispute, so nothing chases it. No prompt or rule can switch this off.',
+5:'The AR lead approves the draft. It is the fourth time they have approved this same fix for this customer.',
+6:'Rex notices the repeat and proposes a saved rule: Acme Group gets statements in EUR. One-off fixes are tagged and left out.',
+7:'Before it can go live, the rule is replayed against 340 past cases. All 340 pass.',
+8:'The rule goes live on small invoices first. If the team starts editing more than 3.0% of its output, it pauses itself.'},
+next:{
+1:'Next quarter the same email arrives. Saved rule #19 matches straight away and drafts the euro statement. No AI call, no wait.',
+4:'The safety check still runs after the saved rule. #4821 stays held, so a saved rule can never get around a dispute. The statement goes out.'}};
+var SKIP='Skipped this time. Saved rule #19 already answered the request, so this step is not needed.';
+var TOAST={first:{1:['blue','No saved rule for Acme Group yet'],2:['amber','Needs sign-off: £6,000, non-default currency'],3:['blue','Flagged to team: UK account requesting EUR'],4:['red','Safety Stop: #4821 held, dispute open'],5:['amber','AR lead clicked Approve (4th time)'],6:['blue','Proposed saved rule #19 from 4 approvals'],7:['green','Replay test: 340/340 past cases pass'],8:['green','Rule #19 live on invoices under £10k']},
+next:{1:['green','Matched saved rule #19 · 0 AI calls'],4:['green','Sent in EUR · #4821 still held']}};
+var MET={first:[['1',''],['~4.2s',''],['AR lead approves','amber'],['Locked','red']],next:[['0','green'],['~12ms','green'],['Automatic','green'],['Still locked','green']]};
+
+var EB={1:'1. Saved rules',2:'2. Risk & confidence check',3:'3. Rex AI agent',4:'4. Hard safety stop',5:'5. Human review log',6:'6. Pattern finder',7:'7. Replay test (Simulate)',8:'8. Small-batch rollout'};
+var CON={
+1:['The request and who it’s from.','Looks for a saved rule for this customer. If one matches, it acts with no AI call.','Paying for the same AI answer twice, and model updates shifting settled work.'],
+2:['The request, the £ amount, and how often the team edits cases like it.','Decides: handle it automatically, or send it to the agent with a human sign-off.','Big or unusual actions going out without a person seeing them.'],
+3:['The request, plus context from ERP, CRM and the AR inbox.','Drafts the action and flags anything new to the team.','New cases with no rule getting dropped.'],
+4:['Whatever action any step proposes, plus the account’s status.','Blocks anything that touches a disputed or held invoice, and logs why.','A disputed invoice getting chased, even by a saved rule.'],
+5:['Every approval, edit, flag and one-off tag.','Saves each one as a clear record for that customer.','Fixes getting lost in chat threads and prompts.'],
+6:['The review log, with one-offs left out.','Spots the same fix made 4+ times and drafts a rule.','A one-off exception turning into a rule.'],
+7:['The draft rule and 340 past cases.','Re-runs every case. The rule only moves on if all of them pass.','A new rule quietly breaking old work.'],
+8:['The approved rule and the team’s live edit rate.','Runs it on invoices under £10k (10% of them) first, and pauses itself if edits pass 3%.','A bad rule running unchecked at scale.']};
+var TR={first:{
+1:[['Account','Acme Group UK'],['Request','Q4 statement in EUR'],['Saved rule','None yet','off'],['Next','Risk & confidence check']],
+2:[['Amount','£6,000'],['Edit risk','High: not this account’s usual currency','warn'],['Decision','Send to agent, human signs off','warn']],
+3:[['Draft','EUR statement for Acme Group'],['Also proposed','Payment reminder for #4821'],['Flag','UK account asking for EUR'],['AI calls','1 · about 4.2s']],
+4:[['Dispute','Open on #4821'],['Action','Block chasing #4821','bad'],['Allowed','Draft EUR statement for review','ok'],['Logged','Yes, with the reason']],
+5:[['Event','AR lead approved, no edits'],['Same fix','4th time for this customer'],['One-off','No']],
+6:[['Pattern','Acme Group UK wants statements in EUR'],['Seen','4 times'],['Draft rule','#19 · send statements in EUR'],['Expires','Mar 2027, then reviewed']],
+7:[['Past cases','340'],['Result','340/340 pass','ok'],['Safety stops hit','0','ok'],['Next','Small-batch rollout']],
+8:[['Scope','Invoices under £10k, 10% of them'],['Edit rate','1.8% (pauses at 3%)'],['Status','Live','ok'],['If edits pass 3%','Pauses, back to human review']]},
+next:{
+1:[['Account','Acme Group UK'],['Request','Q4 statement in EUR'],['Saved rule','#19 matched','ok'],['Action','Draft EUR statement'],['AI calls','0 · about 12ms','ok']],
+4:[['Proposed','EUR statement, from rule #19'],['Dispute','Open on #4821'],['Allowed','Send EUR statement','ok'],['#4821','Still held, untouched','bad'],['Why','The safety stop runs after saved rules too']]}};
+var NOTINV=[['Status','Skipped','off'],['Why','Saved rule #19 already answered'],['AI calls','0','ok']];
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function kv(rows){return rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd'+(r[2]?' class="'+r[2]+'"':'')+'>'+esc(r[1])+'</dd>';}).join('');}
+
+function render(){
+  var p=path();document.body.setAttribute('data-mode',S.mode);
+  $$('[data-mode]').forEach(function(b){if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===S.mode));});
+  // UI
+  $$('.node').forEach(function(n){var id=+n.getAttribute('data-n');var inP=p.indexOf(id)>=0;
+    n.classList.toggle('active',id===S.ui);n.classList.toggle('skipped',!inP);n.classList.toggle('lit',S.mode==='next'&&inP);});
+  var i=p.indexOf(S.ui);
+  $('#ui-badge').textContent=i>=0?'Step '+(i+1)+' of '+p.length:'Skipped this time';
+  $('#ui-badge').className='pill'+(S.mode==='next'&&i>=0?' green':'');
+  $('#ui-title').textContent=S.ui+'. '+TITLES[S.ui];
+  $('#ui-text').textContent=i>=0?UIT[S.mode][S.ui]:SKIP;
+  $('#ui-prev').disabled=!(i>0||(i<0&&S.ui>p[0]));$('#ui-next').disabled=!(i>=0?i<p.length-1:S.ui<p[p.length-1]);
+  var st;
+  if(S.mode==='first'){st=S.ui<=2?['Pending','']:S.ui<=4?['Drafted in EUR','blue']:['Sent in EUR','green'];}
+  else{st=S.ui<4?['Drafted in EUR','blue']:['Sent in EUR','green'];}
+  var b=$('#b4820');b.textContent=st[0];b.className='pill'+(st[1]?' '+st[1]:'');
+  $('#b4821').innerHTML=LOCK+'Held by Safety Stop';
+  var rp;if(S.mode==='first'){rp=S.ui<=2?['Not drafted','',0]:S.ui<=4?['Awaiting approval','amber',1]:['Sent','green',1];}
+  else{rp=S.ui<4?['Drafted by Rule #19','green',1]:['Sent automatically','green',1];}
+  var rs=$('#rp-st');rs.textContent=rp[0];rs.className='pill'+(rp[1]?' '+rp[1]:'');$('#reply').classList.toggle('on',!!rp[2]);
+  $('#rp-body').textContent=rp[2]?'Hi, here is your Q4 statement in EUR, attached. Any questions, just reply here.':'Waiting for a draft…';
+  var t=i>=0?TOAST[S.mode][S.ui]:['blue','Skipped · saved rule already answered'];
+  var to=$('#toast');to.setAttribute('data-c',t[0]);$('#toast-t').textContent=t[1];$('#toast-k').textContent=(S.mode==='first'?'First time':'Next time')+' · step '+S.ui;
+  to.classList.remove('flash');void to.offsetWidth;to.classList.add('flash');
+  var M=MET[S.mode],ids=['#m-ai','#m-speed','#m-review','#m-lock'];
+  ids.forEach(function(id,k){var el=$(id);el.className='mv'+(M[k][1]?' '+M[k][1]:'');el.innerHTML=(k===3?(S.mode==='first'?LOCK:SHIELD):'')+'<span'+(k>=2?' class="tx"':'')+'>'+M[k][0]+'</span>';});
+  $('#bypass-t').textContent=S.mode==='next'?'Rule #19 → Safety stop · 0 AI calls':'every request runs left to right';
+  // ENG
+  $$('.enode').forEach(function(n){var id=+n.getAttribute('data-e');var inP=p.indexOf(id)>=0;
+    n.classList.toggle('active',id===S.eng);n.classList.toggle('skipped',!inP);n.classList.toggle('lit',inP&&S.mode==='next');});
+  var j=p.indexOf(S.eng);
+  $('#e-badge').textContent=j>=0?'Step '+(j+1)+' of '+p.length:'Skipped this time';
+  $('#e-badge').className='pill'+(S.mode==='next'&&j>=0?' green':'');
+  $('#e-title').textContent=EB[S.eng];
+  var c=CON[S.eng];$('#e-contract').innerHTML=kv([['Gets',c[0]],['Does',c[1]],['Stops',c[2]]]);
+  $('#e-trace-h').textContent=S.mode==='first'?'Trace · first time':'Trace · next time, saved rule';
+  $('#e-trace').innerHTML=kv(j>=0?TR[S.mode][S.eng]:NOTINV);
+  $('#e-prev').disabled=!(j>0||(j<0&&S.eng>p[0]));$('#e-next').disabled=!(j>=0?j<p.length-1:S.eng<p[p.length-1]);
+  $('#ui-play').textContent=(S.timer&&S.view==='ui')?'Pause':'Play';
+  $('#e-play').textContent=(S.timer&&S.view==='eng')?'Pause':'Play';
+}
+function key(){return S.view==='ui'?'ui':'eng';}
+function step(d){var p=path(),k=key(),cur=S[k],i=p.indexOf(cur);
+  if(i<0){var c=d>0?p.filter(function(x){return x>cur;})[0]:p.filter(function(x){return x<cur;}).pop();if(c==null)return false;S[k]=c;}
+  else{var n=i+d;if(n<0||n>=p.length)return false;S[k]=p[n];}
+  render();return true;}
+function stop(){if(S.timer){clearInterval(S.timer);S.timer=null;}render();}
+function play(){if(S.timer){stop();return;}var p=path(),k=key();if(p.indexOf(S[k])===p.length-1||p.indexOf(S[k])<0){S[k]=p[0];}
+  S.timer=setInterval(function(){if(!step(1)){stop();}else if(path().indexOf(S[key()])===path().length-1){stop();}},2000);render();}
+function setMode(m){if(S.timer){clearInterval(S.timer);S.timer=null;}S.mode=m;S.ui=1;S.eng=1;render();}
+function setView(v){if(S.timer){clearInterval(S.timer);S.timer=null;}S.view=v;$('#ui-view').hidden=v!=='ui';$('#eng-view').hidden=v!=='eng';
+  $$('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-view')===v));});render();}
+
+$$('button[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});});
+$$('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'));});});
+$$('.node').forEach(function(n){n.addEventListener('click',function(){if(S.timer){clearInterval(S.timer);S.timer=null;}S.ui=+n.getAttribute('data-n');render();});});
+$$('.enode').forEach(function(n){n.addEventListener('click',function(){if(S.timer){clearInterval(S.timer);S.timer=null;}S.eng=+n.getAttribute('data-e');render();});});
+['ui','e'].forEach(function(p){
+  $('#'+p+'-play').addEventListener('click',play);
+  $('#'+p+'-prev').addEventListener('click',function(){if(S.timer){clearInterval(S.timer);S.timer=null;}step(-1);render();});
+  $('#'+p+'-next').addEventListener('click',function(){if(S.timer){clearInterval(S.timer);S.timer=null;}step(1);render();});
+});
+
+// mission control
+var poBtn=$('#po-btn'),poRow=$('#po-row');
+poBtn.addEventListener('click',function(){if(S.poBusy)return;S.poBusy=true;poBtn.disabled=true;poBtn.textContent='Re-testing…';poRow.classList.add('running');$('#po-st').className='pill blue';$('#po-st').textContent='Replaying 340';
+  setTimeout(function(){poRow.classList.remove('running');poBtn.hidden=true;$('#po-reset').hidden=false;
+    $('#po-sub').textContent='Narrowed to undisputed accounts; Safety Stop still on';$('#po-met').textContent='340/340 pass';
+    $('#po-st').className='pill amber';$('#po-st').textContent='Ready for trial';S.poBusy=false;},600);});
+$('#po-reset').addEventListener('click',function(){poBtn.hidden=false;poBtn.disabled=false;poBtn.textContent='Narrow scope & re-test';$('#po-reset').hidden=true;
+  $('#po-sub').textContent='Blocked by Safety Stop (open dispute)';$('#po-met').textContent='Touches 1 disputed account';$('#po-st').className='pill red';$('#po-st').textContent='Blocked';});
+var rate=$('#rate');
+function rateUpdate(){var v=parseFloat(rate.value);if(v>3.0001)S.tripped=true;var pct=(v/6*100);
+  var col=S.tripped?'var(--red)':(v>2.4?'var(--amber)':'var(--green)');
+  rate.style.background='linear-gradient(90deg,'+col+' '+pct+'%,#E6E4DD '+pct+'%)';
+  var vs=v.toFixed(1)+'%';
+  if(S.tripped){$('#rate-st').className='pill red';$('#rate-st').textContent='Auto-paused';$('#rate-met').textContent='Edit rate '+vs+' · Auto-paused · back to supervised';$('#rate-reset').hidden=false;}
+  else{$('#rate-st').className='pill amber';$('#rate-st').textContent='On trial';$('#rate-met').textContent='Edit rate '+vs+' · limit 3.0%';$('#rate-reset').hidden=true;}}
+rate.addEventListener('input',rateUpdate);
+$('#rate-reset').addEventListener('click',function(){S.tripped=false;rate.value='1.8';rateUpdate();});
+
+// modal
+var mask=$('#mask');
+function openM(e){S.last=e&&e.currentTarget;mask.hidden=false;$('#mclose').focus();}
+function closeM(){mask.hidden=true;if(S.last)S.last.focus();}
+$('#audit').addEventListener('click',openM);$('#audit2').addEventListener('click',openM);
+$('#mclose').addEventListener('click',closeM);
+mask.addEventListener('click',function(e){if(e.target===mask)closeM();});
+
+document.addEventListener('keydown',function(e){
+  if(!mask.hidden){if(e.key==='Escape')closeM();return;}
+  var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='1'){setView('ui');}
+  else if(e.key==='2'){setView('eng');}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(S.timer){clearInterval(S.timer);S.timer=null;}step(1);render();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();if(S.timer){clearInterval(S.timer);S.timer=null;}step(-1);render();}
+  else if(e.key===' '){e.preventDefault();play();}
+});
+render();rateUpdate();
+})();
+</script>
+</body>
+</html>
